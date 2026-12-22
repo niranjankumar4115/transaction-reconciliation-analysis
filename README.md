@@ -1,75 +1,70 @@
+# Transaction Reconciliation Report
 
-# Transaction Reconciliation & Financial Data Analysis using Excel
+An Excel project that reconciles multi-currency transactions: it converts each amount to INR, matches it to an employee and department, flags duplicate Order IDs, and summarises the results in a dashboard.
 
-## Project Overview
-This project focuses on transaction reconciliation and financial data analysis using Microsoft Excel. The objective is to clean, validate, and analyze transaction records while identifying duplicate transactions, missing employee information, and converting multiple currencies into INR.
+![Dashboard]
+<img width="833" height="595" alt="Screenshot (188)" src="https://github.com/user-attachments/assets/2163836b-fb42-40ee-890b-02866a23393e" />
 
-## Objectives
-- Retrieve employee names using VLOOKUP.
-- Retrieve employee departments using XLOOKUP.
-- Convert transaction amounts into INR using foreign exchange rates.
-- Identify duplicate Order IDs.
-- Highlight missing Employee IDs.
-- Analyze transaction amounts by currency using Pivot Tables.
-- Identify the Top 10 highest-value transactions.
-- Apply IFERROR to handle lookup errors.
 
-## Tools & Technologies
-- Microsoft Excel
-- VLOOKUP
-- XLOOKUP
-- IFERROR
-- COUNTIF
-- Pivot Tables
-- Conditional Formatting
-- Data Cleaning and Analysis
+## Overview
 
-## Dataset Description
-The workbook contains the following sheets:
+| Metric | Value |
+|---|---|
+| Transaction rows | 2,499 |
+| Unique Order IDs | 2,489 |
+| Total value (including duplicates) | ₹23,11,56,90,973.37 (about ₹2,311.57 crore) |
+| Clients | 8 |
+| Currencies | USD, EUR, GBP, SGD, AED |
+| Period | 1 January 2026 to 1 May 2026 |
 
-1. **Transactions:** Transaction records containing Order IDs, clients, amounts, currencies, employee IDs, and dates.
-2. **Employee Master:** Employee IDs, employee names, and departments.
-3. **FX Rates:** Foreign exchange rates used for currency conversion.
-4. **Test Instructions:** Project tasks and requirements.
+## Features
 
-## Key Analysis & Tasks
+- **INR conversion:** `VLOOKUP` fetches the exchange rate, which is multiplied by the transaction amount.
+- **Employee mapping:** `VLOOKUP` fetches the employee name and department from the employee master.
+- **Error handling:** `IFERROR` labels IDs that are not found.
+- **Duplicate check:** `COUNTIF` marks every row whose Order ID appears more than once.
+- **Pivot tables:** totals by department, currency, client, employee and date.
+- **Dashboard:** KPI cards, charts, and slicers for client, currency and department.
 
-### 1. Employee Information Lookup
-Used VLOOKUP to retrieve employee names and XLOOKUP to retrieve employee departments.
+## Workbook structure
 
-### 2. Currency Conversion
-Converted transaction amounts into INR using exchange rates from the FX Rates sheet.
+| Sheet | Contents |
+|---|---|
+| `Transactions` | Transaction data, formulas and reporting |
+| `Employee Master` | 250 employees with ID, name and department |
+| `FX Rates` | Fixed INR rate for each currency |
+| `Task Instructions` | Project requirements |
 
-### 3. Duplicate Detection
-Used COUNTIF to identify duplicate Order IDs and distinguish unique transactions.
+## Key formulas
 
-### 4. Missing Employee Identification
-Identified Employee IDs that were not available in the Employee Master sheet.
+Formulas are shown for row 2.
 
-### 5. Currency-Wise Analysis
-Created a Pivot Table to summarize transaction amounts by currency.
+```excel
+Rate:        =VLOOKUP(E2,'FX Rates'!$A$2:$B$6,2,FALSE)
+INR Amount:  =$C2*$D2
+Employee:    =IFERROR(VLOOKUP(I2,'Employee Master'!$A$2:$B$251,2,FALSE),"Employee not found")
+Department:  =IFERROR(VLOOKUP(I2,'Employee Master'!$A$2:$C$251,3,FALSE),"Department not found")
+Duplicate:   =IF(COUNTIF($A$2:$A$2500,A2)>1,"Duplicate","Unique")
+```
 
-### 6. Top 10 Transactions
-Identified the ten highest-value transactions for further analysis.
+## Data quality findings
 
-### 7. Error Handling
-Used IFERROR to handle lookup errors and improve data reliability.
+- 20 rows share an Order ID with another row (10 extra entries, about ₹9.51 crore).
+- 14 rows have an Employee ID that is not in the employee master.
 
-## Skills Demonstrated
-- Data Cleaning
-- Data Validation
-- Financial Data Reconciliation
-- Lookup Functions
-- Currency Conversion
-- Pivot Table Analysis
-- Duplicate Detection
-- Excel Reporting
+## Pivot tables
 
-## Project Files
-- `Transaction_Reconciliation_Report.xlsx` – Main Excel workbook containing transaction data, lookup formulas, currency conversion, and analysis.
+![Pivot tables]
+<img width="723" height="607" alt="Screenshot (189)" src="https://github.com/user-attachments/assets/f6d4a52d-afb1-4859-a80b-6d63352cbd7b" />
 
-## Conclusion
-This project demonstrates practical Excel skills in financial data reconciliation, data validation, currency conversion, and transaction analysis. It helped strengthen my understanding of Excel functions and their application in real-world business scenarios.
 
----
-**Created as a hands-on Excel Data Analytics project.**
+## How to use
+
+1. Download `Transaction_Reconciliation_Report.xlsx`.
+2. Open it in desktop Microsoft Excel.
+3. Use the slicers to filter the dashboard.
+4. After changing data, select **Data > Refresh All** to update the pivot tables.
+
+## Skills demonstrated
+
+Lookup formulas, error handling, duplicate detection, pivot tables, pivot charts, slicers and dashboard design.
