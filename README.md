@@ -1,6 +1,9 @@
 # Transaction Reconciliation Report
 
+
 An Excel project that reconciles multi-currency transactions: it converts each amount to INR, matches it to an employee and department, flags duplicate Order IDs, and summarises the results in a dashboard.
+
+
 
 
 <img width="833" height="595" alt="Screenshot (188)" src="https://github.com/user-attachments/assets/2163836b-fb42-40ee-890b-02866a23393e" />
