@@ -2,8 +2,9 @@
 
 An Excel project that reconciles multi-currency transactions: it converts each amount to INR, matches it to an employee and department, flags duplicate Order IDs, and summarises the results in a dashboard.
 
-![Dashboard]
+
 <img width="833" height="595" alt="Screenshot (188)" src="https://github.com/user-attachments/assets/2163836b-fb42-40ee-890b-02866a23393e" />
+
 
 
 ## Overview
@@ -54,8 +55,9 @@ Duplicate:   =IF(COUNTIF($A$2:$A$2500,A2)>1,"Duplicate","Unique")
 
 ## Pivot tables
 
-![Pivot tables]
+
 <img width="723" height="607" alt="Screenshot (189)" src="https://github.com/user-attachments/assets/f6d4a52d-afb1-4859-a80b-6d63352cbd7b" />
+
 
 
 ## How to use
